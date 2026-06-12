@@ -1,0 +1,64 @@
+<div class="antropologia-container">
+    <h2 class="anim-title">La Evolución del Pensamiento Humano</h2>
+    <div class="evolucion-escena">
+        <div class="hominido" id="austra" data-info="Australopithecus: Los primeros pasos hacia la bipedestación.">
+            <svg viewBox="0 0 100 100" class="hominido-svg">
+                <circle cx="50" cy="30" r="10" fill="currentColor"/>
+                <path d="M50 40 L50 60 L40 90 M50 60 L60 90 M50 45 L30 65 M50 45 L70 65" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span class="label">Australopithecus</span>
+        </div>
+        <div class="hominido" id="habilis" data-info="Homo Habilis: El 'hombre habilidoso', creador de las primeras herramientas de piedra.">
+            <svg viewBox="0 0 100 100" class="hominido-svg">
+                <circle cx="50" cy="25" r="10" fill="currentColor"/>
+                <path d="M50 35 L50 60 L40 90 M50 60 L60 90 M50 40 L35 55 M50 40 L65 55" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <circle cx="35" cy="55" r="4" fill="#777"/> <!-- Piedra -->
+            </svg>
+            <span class="label">Homo Habilis</span>
+        </div>
+        <div class="hominido" id="erectus" data-info="Homo Erectus: Dominio del fuego y expansión fuera de África.">
+            <svg viewBox="0 0 100 100" class="hominido-svg">
+                <circle cx="50" cy="20" r="10" fill="currentColor"/>
+                <path d="M50 30 L50 60 L45 95 M50 60 L55 95 M50 35 L30 45 M50 35 L70 45" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M30 45 L30 35" stroke="#ff4500" stroke-width="3" fill="none"/> <!-- Antorcha -->
+                <path d="M28 35 Q30 25 32 35" fill="#ff4500" class="fuego-anim"/> <!-- Fuego -->
+            </svg>
+            <span class="label">Homo Erectus</span>
+        </div>
+        <div class="hominido" id="neander" data-info="Homo Neanderthalensis: Adaptación al frío, pensamiento simbólico y cuidado de los demás.">
+            <svg viewBox="0 0 100 100" class="hominido-svg">
+                <circle cx="50" cy="18" r="11" fill="currentColor"/>
+                <path d="M50 29 L50 60 L42 95 M50 60 L58 95 M50 35 L30 50 M50 35 L70 50" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <path d="M30 50 L25 10" stroke="#8b4513" stroke-width="2" fill="none"/> <!-- Lanza -->
+            </svg>
+            <span class="label">Neanderthal</span>
+        </div>
+        <div class="hominido" id="sapiens" data-info="Homo Sapiens: El cerebro moderno, la autoconciencia y la neurociencia.">
+            <svg viewBox="0 0 100 100" class="hominido-svg">
+                <circle cx="50" cy="15" r="10" fill="currentColor"/>
+                <path d="M50 25 L50 60 L48 98 M50 60 L52 98 M50 30 L35 50 M50 30 L65 50" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M65 50 Q75 40 65 30 Q55 40 65 50" fill="#4169e1" class="cerebro-anim"/> <!-- Símbolo de cerebro/mente -->
+            </svg>
+            <span class="label">Homo Sapiens</span>
+        </div>
+    </div>
+    <div id="info-panel" class="info-panel">
+        Haz clic en una etapa para descubrir más.
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('.hominido').forEach(item => {
+    item.addEventListener('click', () => {
+        const info = item.getAttribute('data-info');
+        const panel = document.getElementById('info-panel');
+        panel.innerHTML = info;
+        panel.classList.add('highlight');
+        setTimeout(() => panel.classList.remove('highlight'), 500);
+
+        // Destacar el seleccionado
+        document.querySelectorAll('.hominido').forEach(h => h.classList.remove('active'));
+        item.classList.add('active');
+    });
+});
+</script>

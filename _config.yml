@@ -1,0 +1,31 @@
+# Configuración de Jekyll
+title: Blog Científico - Dr. Juan Moisés de la Serna
+email: juanmoisesdelaserna@gmail.com
+description: >-
+  Espacio dedicado a la divulgación científica, neurociencia, psicología y salud mental.
+  Análisis profundo de los últimos avances en investigación dirigidos por el Dr. Juan Moisés de la Serna.
+baseurl: "/science-blog-ron" # subpath del sitio
+url: "https://juanmoisesd.github.io" # hostname & protocol del sitio
+github_username:  juanmoisesd
+linkedin_username: juanmoissdelaserna
+
+# Configuración de construcción
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# Exclusiones
+exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - .bundle
+  - jekyll.log
