@@ -1,0 +1,116 @@
+---
+# Solo main.scss necesita Front Matter para ser procesado por Jekyll
+---
+
+@import "minima";
+
+.antropologia-container {
+    background: #fdfdfd;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    text-align: center;
+    border: 1px solid #eee;
+}
+
+.anim-title {
+    color: #2a7ae2;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.evolucion-escena {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 150px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.hominido {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 18%;
+    color: #444;
+}
+
+.hominido:hover {
+    transform: scale(1.1);
+    color: #2a7ae2;
+}
+
+.hominido.active {
+    color: #2a7ae2;
+}
+
+.hominido-svg {
+    height: 80px;
+    width: auto;
+}
+
+#austra .hominido-svg { height: 60px; }
+#habilis .hominido-svg { height: 65px; }
+#erectus .hominido-svg { height: 75px; }
+#neander .hominido-svg { height: 78px; }
+#sapiens .hominido-svg { height: 85px; }
+
+.label {
+    font-size: 0.7em;
+    margin-top: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.info-panel {
+    background: #fff;
+    border-left: 4px solid #2a7ae2;
+    padding: 15px;
+    min-height: 60px;
+    font-style: italic;
+    color: #555;
+    transition: background 0.5s ease;
+}
+
+.info-panel.highlight {
+    background: #eef5ff;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.2); }
+}
+
+.fuego-anim {
+    animation: flicker 0.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+.cerebro-anim {
+    animation: pulse 2s infinite;
+}
+
+/* Responsividad */
+@media (max-width: 600px) {
+    .evolucion-escena {
+        flex-wrap: wrap;
+        height: auto;
+    }
+    .hominido {
+        width: 33%;
+        margin-bottom: 20px;
+    }
+    .label {
+        font-size: 0.6em;
+    }
+}
